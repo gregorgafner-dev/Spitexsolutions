@@ -85,7 +85,7 @@ export const authOptions: NextAuthOptions = {
           return {
             id: user.id,
             email: user.email,
-            name: `${user.firstName} ${user.lastName}`,
+            name: [user.firstName, user.lastName].filter(Boolean).join(' '),
             role: user.role as 'EMPLOYEE' | 'ADMIN' | 'ADMIN_SZS',
             employeeId: user.employee?.id,
             adminId: user.admin?.id,
@@ -124,6 +124,14 @@ export const authOptions: NextAuthOptions = {
         session.user.role = token.role as 'ADMIN' | 'EMPLOYEE' | 'ADMIN_SZS'
         session.user.employeeId = token.employeeId as string | undefined
         session.user.adminId = token.adminId as string | undefined
+        if (token.sub) {
+          const account = await prisma.user.findUnique({
+            where: { id: token.sub },
+            select: { firstName: true, lastName: true },
+          })
+          const liveName = [account?.firstName, account?.lastName].filter(Boolean).join(' ')
+          if (liveName) session.user.name = liveName
+        }
         console.log('[NextAuth] session callback role:', session.user.role)
       }
       return session
