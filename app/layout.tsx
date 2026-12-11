@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/providers'
+import { ChristmasAtmosphere, isChristmasSeason } from '@/components/christmas'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -15,9 +16,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const festive = isChristmasSeason()
+
   return (
-    <html lang="de">
+    <html lang="de" className={festive ? 'xmas' : undefined}>
       <body className={inter.className}>
+        <ChristmasAtmosphere />
         <Providers>{children}</Providers>
       </body>
     </html>

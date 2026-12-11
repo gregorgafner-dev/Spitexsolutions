@@ -83,6 +83,7 @@
   color: #fff;
   line-height: 1;
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+  mix-blend-mode: screen;
   animation: xmas-fall linear infinite;
   user-select: none;
 }
@@ -102,6 +103,10 @@
     0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
+html.xmas body {
+  background: #071422;
+}
+
 .xmas-lights {
   position: absolute;
   top: 0;
@@ -113,6 +118,16 @@
   align-items: flex-start;
   border-top: 2px solid rgba(92, 58, 28, 0.28);
   pointer-events: none;
+}
+
+.xmas-lights-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 0 16px;
+  border-top-color: rgba(255, 214, 160, 0.45);
 }
 
 .xmas-lights span {
@@ -160,6 +175,50 @@
   margin: 0 0.65rem;
   color: #c4a15a;
   letter-spacing: 0;
+}
+
+.xmas-greeting-light {
+  color: #f3e6c0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.xmas-greeting-light::before,
+.xmas-greeting-light::after {
+  content: '✦';
+  margin: 0 0.4rem;
+  color: #e7c56a;
+  letter-spacing: 0;
+}
+
+html.xmas .xmas-auth {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+html.xmas .xmas-auth > .xmas-auth-glow {
+  display: none;
+}
+
+html.xmas .xmas-auth > header .text-gray-900,
+html.xmas .xmas-portal header .text-gray-900 {
+  color: #f8fafc;
+}
+
+html.xmas .xmas-auth > header .text-gray-600,
+html.xmas .xmas-portal header .text-gray-600 {
+  color: #d5deea;
+}
+
+html.xmas .xmas-portal .xmas-greeting-light {
+  color: #fff6df;
+  font-size: 0.82rem;
+}
+
+html.xmas .xmas-portal a.text-slate-600 {
+  color: #e7eef8;
 }
 
 @media (prefers-reduced-motion: reduce) {

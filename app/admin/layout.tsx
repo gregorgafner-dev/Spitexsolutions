@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { AdminSidebar } from '@/components/admin/admin-sidebar'
+import { ChristmasShell, isChristmasSeason } from '@/components/christmas'
 import { useEffect, useState } from 'react'
 
 export default function AdminLayout({
@@ -22,12 +23,14 @@ export default function AdminLayout({
   }
 
   // Für alle anderen Admin-Seiten: Layout mit Sidebar
+  const festive = isChristmasSeason()
+
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className={festive ? 'flex h-screen bg-transparent' : 'flex h-screen bg-gray-50'}>
       <AdminSidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <main className="flex-1 overflow-y-auto">
-          {children}
+          <ChristmasShell>{children}</ChristmasShell>
         </main>
       </div>
     </div>

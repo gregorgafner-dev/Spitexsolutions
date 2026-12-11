@@ -18,6 +18,7 @@ import {
 import { cn } from '@/lib/utils'
 import { SignOutButton } from '@/components/signout-button'
 import { Logo } from '@/components/logo'
+import { ChristmasGreeting } from '@/components/christmas'
 
 const adminNavItems = [
   {
@@ -95,8 +96,9 @@ export function AdminSidebar() {
           {/* Subtiler Glow-Effekt */}
           <div className="absolute top-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
           
-          <div className="flex items-center flex-shrink-0 px-4 mb-8 relative z-10">
+          <div className="flex flex-col items-center flex-shrink-0 px-4 mb-8 relative z-10">
             <Logo className="text-white" showTagline={false} />
+            <ChristmasGreeting light />
           </div>
           <div className="mt-5 flex-1 flex flex-col relative z-10">
             <nav className="flex-1 px-2 space-y-1">

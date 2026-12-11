@@ -3,6 +3,7 @@ import { getSession } from '@/lib/get-session'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
 import { isEmployeeArchived } from '@/lib/employee-status'
+import { ChristmasShell, isChristmasSeason } from '@/components/christmas'
 
 export default async function EmployeeLayout({
   children,
@@ -31,12 +32,14 @@ export default async function EmployeeLayout({
     }
   }
 
+  const festive = isChristmasSeason()
+
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className={festive ? 'flex h-screen bg-transparent' : 'flex h-screen bg-gray-50'}>
       <EmployeeSidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <main className="flex-1 overflow-y-auto">
-          {children}
+          <ChristmasShell>{children}</ChristmasShell>
         </main>
       </div>
     </div>

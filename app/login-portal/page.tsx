@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   LogIn,
 } from 'lucide-react'
+import { ChristmasGreeting } from '@/components/christmas'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -20,7 +21,7 @@ export const revalidate = 0
  */
 export default function LoginPortalPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-gray-100 to-slate-200">
+    <div className="xmas-auth xmas-portal min-h-screen bg-gradient-to-br from-slate-50 via-gray-100 to-slate-200">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="mb-10 text-center">
           <div className="mx-auto mb-4 inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 p-4 shadow-lg">
@@ -32,6 +33,7 @@ export default function LoginPortalPage() {
           <p className="mt-3 text-base text-gray-600">
             Wähle deine Rolle, um zur passenden Anmeldemaske zu gelangen.
           </p>
+          <ChristmasGreeting light />
         </header>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">

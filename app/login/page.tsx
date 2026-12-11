@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Logo } from '@/components/logo'
+import { ChristmasGreeting, ChristmasLights } from '@/components/christmas'
 import { Eye, EyeOff } from 'lucide-react'
 import { tryPoolLoginFallback } from '@/lib/pool/client-fallback'
 
@@ -110,8 +111,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-      <Card className="w-full max-w-lg shadow-2xl border-0">
+    <div className="xmas-auth min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4">
+      <Card className="xmas-card relative w-full max-w-lg shadow-2xl border-0">
+        <ChristmasLights />
         <CardHeader>
           <div className="mb-6 flex justify-center">
             <Logo className="mb-4" showTagline={true} />
@@ -120,6 +122,7 @@ export default function LoginPage() {
           <CardDescription>
             Melden Sie sich mit Ihren Zugangsdaten an
           </CardDescription>
+          <ChristmasGreeting />
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

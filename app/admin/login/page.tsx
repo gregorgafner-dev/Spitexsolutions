@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Logo } from '@/components/logo'
+import { ChristmasGreeting, ChristmasLights } from '@/components/christmas'
 import { Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
 import { tryPoolLoginFallback } from '@/lib/pool/client-fallback'
@@ -119,15 +120,16 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 relative overflow-hidden">
+    <div className="xmas-auth min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 relative overflow-hidden px-4">
       {/* Dekorative Hintergrund-Elemente */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="xmas-auth-glow absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-slate-200/30 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 right-1/2 transform translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-200/20 rounded-full blur-3xl"></div>
       </div>
       
-      <Card className="w-full max-w-lg shadow-2xl border-0 relative z-10 backdrop-blur-sm bg-white/95">
+      <Card className="xmas-card w-full max-w-lg shadow-2xl border-0 relative z-10 backdrop-blur-sm bg-white/95">
+        <ChristmasLights />
         <CardHeader className="space-y-4">
           <div className="mb-6 flex justify-center">
             <Logo className="mb-4" showTagline={true} />
@@ -139,6 +141,7 @@ export default function AdminLoginPage() {
             <CardDescription className="text-base">
               Melden Sie sich als Administrator an
             </CardDescription>
+            <ChristmasGreeting />
           </div>
         </CardHeader>
         <CardContent>

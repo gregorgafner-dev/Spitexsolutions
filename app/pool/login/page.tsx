@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Eye, EyeOff, Waves } from 'lucide-react'
+import { ChristmasGreeting, ChristmasLights } from '@/components/christmas'
 
 export default function PoolLoginPage() {
   const router = useRouter()
@@ -48,14 +49,15 @@ export default function PoolLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="xmas-auth min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative overflow-hidden px-4">
+      <div className="xmas-auth-glow absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 right-1/2 transform translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl"></div>
       </div>
 
-      <Card className="w-full max-w-lg shadow-2xl border-0 relative z-10 backdrop-blur-sm bg-white/95">
+      <Card className="xmas-card w-full max-w-lg shadow-2xl border-0 relative z-10 backdrop-blur-sm bg-white/95">
+        <ChristmasLights />
         <CardHeader className="space-y-4">
           <div className="mb-2 flex justify-center">
             <div className="rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 p-4 shadow-lg">
@@ -69,6 +71,7 @@ export default function PoolLoginPage() {
             <CardDescription className="text-base">
               Anmeldung für Mitarbeitende und Planung
             </CardDescription>
+            <ChristmasGreeting />
           </div>
         </CardHeader>
         <CardContent>
