@@ -65,6 +65,114 @@
   }
 }
 
+.xmas-page {
+  background: #071422;
+}
+
+.xmas-sky {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(255, 214, 150, 0.28), transparent 60%),
+    radial-gradient(circle at 12% 88%, rgba(146, 32, 46, 0.28), transparent 32%),
+    radial-gradient(circle at 88% 78%, rgba(18, 92, 64, 0.32), transparent 30%),
+    linear-gradient(180deg, #071422 0%, #123056 48%, #0e3a3a 100%);
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -8%;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+  animation: xmas-fall linear infinite;
+  user-select: none;
+}
+
+@keyframes xmas-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(18px, 115vh, 0);
+  }
+}
+
+.xmas-card {
+  box-shadow:
+    0 24px 60px rgba(3, 10, 24, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.xmas-lights {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 2px solid rgba(92, 58, 28, 0.28);
+  pointer-events: none;
+}
+
+.xmas-lights span {
+  position: relative;
+  width: 11px;
+  height: 14px;
+  margin-top: 5px;
+  border-radius: 45%;
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+
+.xmas-lights span::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 4px;
+  width: 3px;
+  height: 6px;
+  border-radius: 1px;
+  background: #7a5330;
+}
+
+.xmas-lights span:nth-child(5n + 1) { background: #d23b3b; }
+.xmas-lights span:nth-child(5n + 2) { background: #f0c14a; }
+.xmas-lights span:nth-child(5n + 3) { background: #2f9e6b; }
+.xmas-lights span:nth-child(5n + 4) { background: #f7f3ea; }
+.xmas-lights span:nth-child(5n + 5) { background: #3b82c4; }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.45; filter: saturate(0.8); }
+  50% { opacity: 1; filter: saturate(1.2) brightness(1.15); }
+}
+
+.xmas-greeting {
+  color: #1f6b45;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.xmas-greeting::before,
+.xmas-greeting::after {
+  content: '✦';
+  margin: 0 0.65rem;
+  color: #c4a15a;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake,
+  .xmas-lights span {
+    animation: none;
+  }
+
+  .xmas-flake {
+    top: auto;
+  }
+}
+
 
 
 
