@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { User } from 'lucide-react'
 import { minutesToHoursFloat } from '@/lib/hour-balance-utils'
+import { EmployeeInfoBanner } from '@/components/employee/info-banner'
 export default async function EmployeeDashboard() {
   const session = await getSession()
 
@@ -97,6 +98,7 @@ export default async function EmployeeDashboard() {
   return (
     <div className="min-h-full bg-gradient-to-br from-gray-50 to-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <EmployeeInfoBanner />
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">
             Willkommen, {employee.user.firstName} {employee.user.lastName}
